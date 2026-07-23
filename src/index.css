@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-title: "Fugaz One", cursive, sans-serif;
+  --font-category: "Fugaz One", cursive, sans-serif;
+  --font-dish: "Montserrat", sans-serif;
+  --font-slogan: "Montserrat", sans-serif;
+  
+  --color-primary: #155448;      /* Verde Oscuro Tradicional H&F */
+  --color-secondary: #A92F3D;    /* Rojo Broaster & Promos */
+  --color-dark: #202020;         /* Texto Oscuro Principal */
+  --color-light: #F8F4F0;        /* Fondo Crema / Off-White */
+  
+  --shadow-glass: 0 8px 32px 0 rgba(21, 84, 72, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(21, 84, 72, 0.15);
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+}
+
+/* Custom Typography Utility Classes matching strict design hierarchy */
+.font-fugaz {
+  font-family: 'Fugaz One', cursive, sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* Custom scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Wave decoration for sections */
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.wave-icon {
+  animation: wave 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Category header ribbon style */
+.category-ribbon {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #155448 0%, #0d3830 100%);
+  color: #FFFFFF;
+  padding: 8px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(21, 84, 72, 0.25);
+}
+
+.category-ribbon-promo {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #A92F3D 0%, #7e212b 100%);
+  color: #FFFFFF;
+  padding: 8px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(169, 47, 61, 0.25);
+}
